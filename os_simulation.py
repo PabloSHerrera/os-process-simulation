@@ -1,6 +1,7 @@
 """
-Hoja de Trabajo No.5
-Algoritmos y Estructuras de Datos
+Simulation of processes in an operating system
+Algorithms and Data Structures, worksheet 5
+Universidad del Valle de Guatemala
 
 @author Pablo Herrera
 @author Guillermo Santos
@@ -11,7 +12,7 @@ import simpy as sp
 import random as rd
 import numpy as np
 
-# this class initializes the simulation, it takes care to set the values to the respective variable
+# this class initializes the simulation, it sets the value of each resource
 class InitializeSimulation():
     def __init__(self,env,cpu=1,memory=100,speed=3):
         self.env = env
@@ -20,19 +21,19 @@ class InitializeSimulation():
         self.RAM = sp.Container(env,init=memory,capacity=memory)
         self.waiting = sp.Resource(env,capacity=1)
                 
-# this class creates and simulate one single process        
-def OperativeSystemSimulation(env,RAM,num,process,rand):
+# this function creates and simulates one single process        
+def OperatingSystemSimulation(env,RAM,num,process,rand):
     # A new Process is created
     print(f'Process Number: {num} in NEW')
-    # process requests for random number for memory
+    # the process requests a random amount of memory
     memory = rand.randint(1,10)
     instructions = rand.randint(1,10)
     start = env.now
-    #once program has memory assigned, is ready to be executed
+    #once the process has memory assigned, it is ready to run
     with RAM.RAM.get(memory) as READY:
         yield READY
         print(f'Process Number: {num} is READY')
-        #until instructions are not over, program will run
+        #the process runs until it has no instructions left
         while(instructions > 0):
             with RAM.cpu.request() as RUNNING:
                 yield RUNNING
@@ -76,7 +77,7 @@ def RealTimeSimulation(memory=100,total_processes = 25,cpu=1,speed=3,time_interv
     for interval in range (1,25000):
         single_process = int(rand.expovariate(1.0/interval))
         for _ in range(single_process):
-            env.process(OperativeSystemSimulation(env, RAM, num, stats, rand))
+            env.process(OperatingSystemSimulation(env, RAM, num, stats, rand))
             num = num+1
             print(num)
             if num == total:
@@ -90,7 +91,7 @@ def RealTimeSimulation(memory=100,total_processes = 25,cpu=1,speed=3,time_interv
     env.run(env.now + 10000000000)
     return stats
 
-# analisis block
+# analysis block
 list1 = []
 for total_processes in [25,50,100,150,200]:
     #feel free to set the parameters of the RealTimeSimulation function to work with different scenarios
