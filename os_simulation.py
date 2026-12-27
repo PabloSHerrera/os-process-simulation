@@ -40,18 +40,20 @@ def OperatingSystemSimulation(env,RAM,num,process,rand):
                 yield env.timeout(1)
                 print(f'Process Number: {num} is RUNNING')
                 instructions = instructions - RAM.speed
-                
+
+            #the CPU is free again. If there is work left, the process may need an input/output operation
+            if instructions > 0:
                 if rand.randint(1,2)==2:
                     with RAM.waiting.request() as WAITING:
                         yield WAITING
                         print(f'Process Number: {num} is currently Waiting')
                         yield env.timeout(1)
-                        
-                    print(f'Process Number: {num} is READY')
-                    
-                    RAM.RAM.put(memory)
-                    print(f'Process Number: {num} has been executed, current state: TERMINATED')
-                    process.add(env.now-start)
+                print(f'Process Number: {num} is READY')
+
+    #the process is over: it gives its memory back and its total time is recorded once
+    yield RAM.RAM.put(memory)
+    print(f'Process Number: {num} has been executed, current state: TERMINATED')
+    process.add(env.now-start)
 
 class Stats():
     def __init__(self,total,cpu,memory,speed,time_interval):

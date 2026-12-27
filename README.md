@@ -10,7 +10,19 @@ A discrete-event simulation of how an operating system runs several processes at
 4. **Waiting:** a process may have to wait for an input/output operation before going back to ready.
 5. **Terminated:** the process finishes and gives its memory back.
 
-The simulation runs with 25, 50, 100, 150 and 200 processes, and prints the average and standard deviation of the recorded times for each case. A fixed random seed makes the results reproducible.
+The simulation runs with 25, 50, 100, 150 and 200 processes, and measures how long each one takes from arrival to finish. A fixed random seed makes the results reproducible.
+
+## Results
+
+With the default settings, the more processes there are, the longer each one waits:
+
+| Processes | Average time | Standard deviation |
+|---|---|---|
+| 25 | 16.0 | 10.4 |
+| 50 | 31.1 | 19.5 |
+| 100 | 63.1 | 39.3 |
+| 150 | 95.2 | 56.7 |
+| 200 | 124.2 | 71.0 |
 
 ## Try other scenarios
 
